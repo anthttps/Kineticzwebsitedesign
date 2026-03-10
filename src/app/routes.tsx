@@ -8,6 +8,8 @@ import { SignIn } from "./components/SignIn";
 import { ClientManagement } from "./components/ClientManagement";
 import { ClientPerformance } from "./components/ClientPerformance";
 import { CardiacPerformance } from "./components/CardiacPerformance";
+import { MultiSportEndurance } from "./components/MultiSportEndurance";
+import { BodybuildingAnalytics } from "./components/BodybuildingAnalytics";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +31,14 @@ export const router = createBrowserRouter([
   {
     path: "/cardiac",
     Component: CardiacPerformance,
+  },
+  {
+    path: "/multi-sport",
+    Component: MultiSportEndurance,
+  },
+  {
+    path: "/bodybuilding",
+    Component: BodybuildingAnalytics,
   },
   {
     path: "/clients",

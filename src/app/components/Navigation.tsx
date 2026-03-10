@@ -14,6 +14,8 @@ export function Navigation() {
     { path: '/', label: 'Home' },
     { path: '/dashboard', label: 'Dashboard' },
     { path: '/cardiac', label: 'Cardiac' },
+    { path: '/multi-sport', label: 'Multi-Sport' },
+    { path: '/bodybuilding', label: 'Bodybuilding' },
     { path: '/clients', label: 'Clients' },
     { path: '/about', label: 'About' },
     { path: '/contact', label: 'Contact' },
