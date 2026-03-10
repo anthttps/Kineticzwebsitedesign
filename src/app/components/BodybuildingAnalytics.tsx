@@ -15,7 +15,11 @@ import {
   Info,
   Utensils,
   Dumbbell,
-  Pill
+  Pill,
+  Moon,
+  Target,
+  Zap,
+  Clock
 } from 'lucide-react';
 import { Navigation } from './Navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
@@ -132,9 +136,22 @@ export function BodybuildingAnalytics() {
         },
         supplements: [
           { name: "Creatine Monohydrate", dosage: "5g", timing: "Post-Workout", purpose: "Enhance muscle strength and recovery" },
-          { name: "Whey Protein", dosage: "20g", timing: "Post-Workout", purpose: "Amino acid support for muscle repair" }
+          { name: "Whey Protein", dosage: "20g", timing: "Post-Workout", purpose: "Amino acid support for muscle repair" },
+          { name: "Fish Oil (Omega-3)", dosage: "2-3g EPA+DHA", timing: "With Meals", purpose: "Reduce inflammation and support joint health" },
+          { name: "Vitamin D3", dosage: "2000-4000 IU", timing: "Morning with Breakfast", purpose: "Optimize testosterone and bone health" },
+          { name: "Multivitamin", dosage: "1 serving", timing: "Morning with Breakfast", purpose: "Fill micronutrient gaps in diet" }
         ],
-        recovery: { sleepHours: "8 hours", restDays: 2, tips: ["Get adequate sleep", "Stay hydrated", "Incorporate foam rolling"] }
+        recovery: { 
+          sleepHours: "8-9 hours", 
+          restDays: 2, 
+          tips: [
+            "Aim for consistent sleep schedule (10 PM - 6 AM ideal for hormone optimization)",
+            "Stay hydrated: drink 3-4 liters of water daily", 
+            "Incorporate foam rolling and mobility work on rest days",
+            "Consider 20-minute power naps post-workout for enhanced recovery",
+            "Manage stress through meditation or light yoga"
+          ] 
+        }
       };
     } else {
       const deficit = tdee - 500;
@@ -162,10 +179,23 @@ export function BodybuildingAnalytics() {
           progression: "Maintain intensity but monitor recovery"
         },
         supplements: [
-          { name: "Creatine Monohydrate", dosage: "5g", timing: "Post-Workout", purpose: "Muscle preservation" },
-          { name: "Whey Protein", dosage: "20g", timing: "Post-Workout", purpose: "Recovery" }
+          { name: "Creatine Monohydrate", dosage: "5g", timing: "Post-Workout", purpose: "Muscle preservation during deficit" },
+          { name: "Whey Protein", dosage: "20g", timing: "Post-Workout", purpose: "Meet elevated protein needs" },
+          { name: "Fish Oil (Omega-3)", dosage: "3-4g EPA+DHA", timing: "With Meals", purpose: "Combat inflammation from training stress" },
+          { name: "Caffeine (Pre-Workout)", dosage: "200mg", timing: "30 min before training", purpose: "Energy and performance during caloric deficit" },
+          { name: "Multivitamin", dosage: "1 serving", timing: "Morning with Breakfast", purpose: "Prevent micronutrient deficiencies" }
         ],
-        recovery: { sleepHours: "8 hours", restDays: 2, tips: ["Get adequate sleep", "Stay hydrated", "Monitor fatigue"] }
+        recovery: { 
+          sleepHours: "7-9 hours", 
+          restDays: 2, 
+          tips: [
+            "Prioritize sleep quality even more during a deficit - aim for 8 hours minimum",
+            "Stay hydrated to support metabolic processes and appetite control", 
+            "Monitor fatigue and reduce training volume if recovery is compromised",
+            "Include light active recovery like walking or stretching on rest days",
+            "Manage hunger with high-fiber vegetables and adequate protein at each meal"
+          ] 
+        }
       };
     }
   };
@@ -366,6 +396,204 @@ export function BodybuildingAnalytics() {
             </AnimatePresence>
           </div>
         </div>
+
+        {/* Comprehensive Recommendations Section */}
+        {analysis && (
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="mt-12 space-y-8"
+          >
+            {/* Diet Plan Section */}
+            <Card className="bg-zinc-900/50 border-emerald-500/20 backdrop-blur-xl overflow-hidden">
+              <div className="h-1 bg-gradient-to-r from-emerald-600 to-emerald-400" />
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-emerald-600/20 rounded-xl flex items-center justify-center border border-emerald-500/30">
+                    <Utensils className="w-6 h-6 text-emerald-400" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-white text-xl font-black uppercase tracking-tight">Nutrition Protocol</CardTitle>
+                    <CardDescription className="text-emerald-300/60 font-medium">Optimized meal timing & macronutrient distribution</CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="bg-black/40 p-4 rounded-xl border border-white/5">
+                    <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">Calories</div>
+                    <div className="text-2xl font-black text-white">{analysis.diet.calories}</div>
+                    <div className="text-xs text-zinc-500">kcal/day</div>
+                  </div>
+                  <div className="bg-black/40 p-4 rounded-xl border border-white/5">
+                    <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">Protein</div>
+                    <div className="text-2xl font-black text-emerald-400">{analysis.diet.protein}g</div>
+                    <div className="text-xs text-zinc-500">daily</div>
+                  </div>
+                  <div className="bg-black/40 p-4 rounded-xl border border-white/5">
+                    <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">Carbs</div>
+                    <div className="text-2xl font-black text-blue-400">{analysis.diet.carbs}g</div>
+                    <div className="text-xs text-zinc-500">daily</div>
+                  </div>
+                  <div className="bg-black/40 p-4 rounded-xl border border-white/5">
+                    <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">Fats</div>
+                    <div className="text-2xl font-black text-amber-400">{analysis.diet.fats}g</div>
+                    <div className="text-xs text-zinc-500">daily</div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-black text-zinc-400 uppercase tracking-widest mb-3">Sample Meal Plan</h4>
+                  <div className="space-y-2">
+                    {analysis.diet.meals.map((meal, idx) => (
+                      <div key={idx} className="flex items-start gap-3 p-3 bg-black/30 rounded-lg border border-white/5">
+                        <div className="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
+                          <span className="text-xs font-black text-emerald-400">{idx + 1}</span>
+                        </div>
+                        <p className="text-sm text-zinc-300 leading-relaxed pt-1">{meal}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Gym Progress Section */}
+            <Card className="bg-zinc-900/50 border-orange-500/20 backdrop-blur-xl overflow-hidden">
+              <div className="h-1 bg-gradient-to-r from-orange-600 to-orange-400" />
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-orange-600/20 rounded-xl flex items-center justify-center border border-orange-500/30">
+                    <Dumbbell className="w-6 h-6 text-orange-400" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-white text-xl font-black uppercase tracking-tight">Training Blueprint</CardTitle>
+                    <CardDescription className="text-orange-300/60 font-medium">Progressive overload & periodization strategy</CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-black/40 p-4 rounded-xl border border-white/5">
+                    <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-2">Training Frequency</div>
+                    <div className="text-lg font-black text-white">{analysis.gym.frequency}</div>
+                  </div>
+                  <div className="bg-black/40 p-4 rounded-xl border border-white/5">
+                    <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-2">Split Type</div>
+                    <div className="text-lg font-black text-orange-400">{analysis.gym.split}</div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-black text-zinc-400 uppercase tracking-widest mb-3">Core Compound Lifts</h4>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {analysis.gym.exercises.map((exercise, idx) => (
+                      <div key={idx} className="p-3 bg-black/30 rounded-lg border border-white/5 text-center">
+                        <Zap className="w-5 h-5 text-orange-400 mx-auto mb-2" />
+                        <p className="text-sm font-black text-white">{exercise}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-4 bg-orange-500/5 border border-orange-500/20 rounded-xl">
+                  <div className="flex items-start gap-3">
+                    <Target className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-black text-orange-400 uppercase tracking-widest mb-1">Progression Protocol</h4>
+                      <p className="text-sm text-zinc-300 leading-relaxed">{analysis.gym.progression}</p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Supplements Section */}
+            <Card className="bg-zinc-900/50 border-purple-500/20 backdrop-blur-xl overflow-hidden">
+              <div className="h-1 bg-gradient-to-r from-purple-600 to-purple-400" />
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-purple-600/20 rounded-xl flex items-center justify-center border border-purple-500/30">
+                    <Pill className="w-6 h-6 text-purple-400" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-white text-xl font-black uppercase tracking-tight">Supplement Stack</CardTitle>
+                    <CardDescription className="text-purple-300/60 font-medium">Evidence-based ergogenic aids & recovery support</CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {analysis.supplements.map((supplement, idx) => (
+                    <div key={idx} className="p-4 bg-black/30 rounded-xl border border-white/5">
+                      <div className="flex items-start justify-between mb-2">
+                        <h4 className="text-base font-black text-white">{supplement.name}</h4>
+                        <span className="text-xs font-black text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/30">
+                          {supplement.dosage}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                          <span className="text-zinc-500 font-black uppercase tracking-widest">Timing:</span>
+                          <p className="text-zinc-300 mt-1">{supplement.timing}</p>
+                        </div>
+                        <div>
+                          <span className="text-zinc-500 font-black uppercase tracking-widest">Purpose:</span>
+                          <p className="text-zinc-300 mt-1">{supplement.purpose}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recovery Section */}
+            <Card className="bg-zinc-900/50 border-blue-500/20 backdrop-blur-xl overflow-hidden">
+              <div className="h-1 bg-gradient-to-r from-blue-600 to-blue-400" />
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-blue-600/20 rounded-xl flex items-center justify-center border border-blue-500/30">
+                    <Moon className="w-6 h-6 text-blue-400" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-white text-xl font-black uppercase tracking-tight">Recovery & Sleep Protocol</CardTitle>
+                    <CardDescription className="text-blue-300/60 font-medium">Optimize adaptation & central nervous system recovery</CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-black/40 p-4 rounded-xl border border-white/5">
+                    <Clock className="w-5 h-5 text-blue-400 mb-2" />
+                    <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">Sleep Target</div>
+                    <div className="text-xl font-black text-white">{analysis.recovery.sleepHours}</div>
+                  </div>
+                  <div className="bg-black/40 p-4 rounded-xl border border-white/5">
+                    <Calendar className="w-5 h-5 text-blue-400 mb-2" />
+                    <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">Rest Days</div>
+                    <div className="text-xl font-black text-white">{analysis.recovery.restDays} days/week</div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-black text-zinc-400 uppercase tracking-widest mb-3">Recovery Optimization Tips</h4>
+                  <div className="space-y-2">
+                    {analysis.recovery.tips.map((tip, idx) => (
+                      <div key={idx} className="flex items-start gap-3 p-3 bg-black/30 rounded-lg border border-white/5">
+                        <div className="w-6 h-6 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <div className="w-2 h-2 rounded-full bg-blue-400" />
+                        </div>
+                        <p className="text-sm text-zinc-300 leading-relaxed pt-0.5">{tip}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
       </div>
     </div>
   );

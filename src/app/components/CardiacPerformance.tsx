@@ -128,12 +128,12 @@ export function CardiacPerformance() {
                           <linearGradient id="gradientHr" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6366f1" stopOpacity={0.4} /><stop offset="95%" stopColor="#6366f1" stopOpacity={0} /></linearGradient>
                           <linearGradient id="gradientKm" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#06b6d4" stopOpacity={0.4} /><stop offset="95%" stopColor="#06b6d4" stopOpacity={0} /></linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#ffffff05" vertical={false} />
-                        <XAxis dataKey="name" stroke="#52525b" fontSize={11} tickLine={false} axisLine={false} />
-                        <YAxis stroke="#52525b" fontSize={11} tickLine={false} axisLine={false} />
-                        <Tooltip contentStyle={{ backgroundColor: '#18181b', border: '1px solid #ffffff10', borderRadius: '12px' }} />
-                        <Area dataKey="hr" stroke="#6366f1" strokeWidth={4} fillOpacity={1} fill="url(#gradientHr)" />
-                        <Area dataKey="km" stroke="#06b6d4" strokeWidth={4} fillOpacity={1} fill="url(#gradientKm)" />
+                        <CartesianGrid key="cardiac-grid" strokeDasharray="3 3" stroke="#ffffff05" vertical={false} />
+                        <XAxis key="cardiac-xaxis" dataKey="name" stroke="#52525b" fontSize={11} tickLine={false} axisLine={false} />
+                        <YAxis key="cardiac-yaxis" stroke="#52525b" fontSize={11} tickLine={false} axisLine={false} />
+                        <Tooltip key="cardiac-tooltip" contentStyle={{ backgroundColor: '#18181b', border: '1px solid #ffffff10', borderRadius: '12px' }} />
+                        <Area key="cardiac-area-hr" dataKey="hr" stroke="#6366f1" strokeWidth={4} fillOpacity={1} fill="url(#gradientHr)" />
+                        <Area key="cardiac-area-km" dataKey="km" stroke="#06b6d4" strokeWidth={4} fillOpacity={1} fill="url(#gradientKm)" />
                       </AreaChart>
                     </ResponsiveContainer>
                   ) : (

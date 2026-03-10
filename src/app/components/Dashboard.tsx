@@ -22,7 +22,7 @@ import {
   Save,
   X,
 } from 'lucide-react';
-import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { RadarChart, Radar, PolarGrid, PolarAngleAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/app/components/ui/card';
 import { Progress } from '@/app/components/ui/progress';
 
@@ -210,7 +210,6 @@ export function Dashboard() {
                   <RadarChart id="endurance-radar-chart" data={enduranceData}>
                     <PolarGrid key="polar-grid" stroke="#334155" />
                     <PolarAngleAxis key="polar-angle-axis" dataKey="metric" stroke="#94a3b8" />
-                    <PolarRadiusAxis key="polar-radius-axis" angle={90} domain={[0, 100]} stroke="#94a3b8" />
                     <Radar key="radar-performance" name="Performance" dataKey="value" stroke="#06b6d4" fill="#06b6d4" fillOpacity={0.3} />
                     <Tooltip key="radar-tooltip" contentStyle={{ backgroundColor: 'rgba(0, 0, 0, 0.9)', border: '1px solid rgba(6, 182, 212, 0.3)', borderRadius: '8px' }} />
                   </RadarChart>
